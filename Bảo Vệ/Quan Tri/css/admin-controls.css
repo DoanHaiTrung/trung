@@ -1,0 +1,116 @@
+/* Nút, ô nhập, bảng và thẻ nhỏ của trang quản trị */
+/* ========================= BUTTONS ========================= */
+.admin-btn{
+  border:1px solid rgba(170,239,249,.30);
+  border-radius:999px;
+  padding:8px 12px;
+  min-height:35px;
+  background:rgba(2,54,82,.50);
+  color:#e7fbff;
+  font-size:13px;
+  font-weight:800;
+  transition:.18s ease;
+}
+.admin-btn:hover{transform:translateY(-1px);background:rgba(18,134,169,.64);border-color:rgba(163,244,255,.52)}
+.admin-btn.primary{border:0;background:linear-gradient(135deg,#09afd1,#19d5ed);color:#fff;box-shadow:0 7px 18px rgba(0,196,225,.20)}
+.admin-btn.danger{border-color:rgba(255,127,145,.40);color:#ffd5dc;background:rgba(136,33,52,.25)}
+.admin-btn.success{border-color:rgba(67,224,189,.40);color:#b9ffe9;background:rgba(0,118,96,.24)}
+
+/* ========================= TOOLBAR / SEARCH ========================= */
+.toolbar,.management-tools{
+  margin-bottom:12px;
+  padding:12px;
+  border:1px solid rgba(163,239,249,.28);
+  border-radius:15px;
+  background:rgba(2,58,87,.38);
+}
+.management-search-row,.toolbar{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.management-search-row input,.toolbar input{flex:1;min-width:230px}
+.toolbar select{min-width:160px}
+
+/* Ô nhập liệu dùng chung (toolbar và form) */
+.toolbar input,.toolbar select,.admin-form input,.admin-form select,.admin-form textarea,
+.management-search-row input{
+  height:38px;
+  border:1px solid rgba(165,237,248,.28);
+  border-radius:10px;
+  padding:0 11px;
+  outline:none;
+  background:rgba(1,43,68,.55);
+  color:#effcff;
+  font-size:14px;
+  box-shadow:inset 0 1px rgba(255,255,255,.05);
+}
+.toolbar input::placeholder,.management-search-row input::placeholder,.admin-form textarea::placeholder{color:#88bdc9}
+.toolbar input:focus,.toolbar select:focus,.admin-form input:focus,.admin-form select:focus,.admin-form textarea:focus,.management-search-row input:focus{
+  border-color:rgba(82,228,247,.72);
+  box-shadow:0 0 0 3px rgba(30,210,236,.11);
+}
+
+/* Bộ lọc nhanh */
+.quick-filter-row{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:9px}
+.quick-filter-label{color:#a5dce6;font-size:12px;font-weight:800;margin-right:3px}
+.quick-filter{
+  border:1px solid rgba(151,234,247,.22);
+  background:rgba(1,50,76,.46);
+  color:#bcecf4;
+  border-radius:999px;
+  min-width:29px;
+  height:29px;
+  padding:0 9px;
+  font-size:12px;
+  font-weight:800;
+}
+.quick-filter:hover,.quick-filter.active{background:linear-gradient(135deg,#08a9cf,#17d0e9);color:#fff;border-color:transparent;box-shadow:0 5px 15px rgba(0,195,226,.18)}
+
+/* ========================= TABLE ========================= */
+.table-wrap{overflow:auto;border:1px solid rgba(155,236,248,.22);border-radius:15px;background:rgba(0,47,73,.25)}
+.data-table{width:100%;border-collapse:collapse;min-width:760px}
+.data-table th,.data-table td{padding:11px 10px;border-bottom:1px solid rgba(158,229,242,.14);text-align:left;font-size:13px;vertical-align:middle;white-space:nowrap}
+.data-table th{background:rgba(2,55,84,.58);color:#9fe1ec;font-size:11px;text-transform:uppercase;letter-spacing:.65px}
+.attendance-detail-panel{border:1px solid rgba(155,236,248,.22);background:rgba(0,47,73,.32);border-radius:14px;padding:14px}
+.admin-record-line{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:10px 0;border-top:1px solid rgba(158,229,242,.14);white-space:normal}
+.attendance-sheet-wrap{margin-top:12px;border:1px solid rgba(155,236,248,.25);border-radius:14px;background:rgba(0,47,73,.3);padding:14px}
+.attendance-sheet-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px;color:#e9fdff}
+.attendance-sheet-head div{display:grid;gap:4px}.attendance-sheet-head strong{font-size:15px;letter-spacing:.5px}.attendance-sheet-head span{font-size:12px;color:#91c5cf}
+.attendance-sheet-scroll{overflow:auto;border:1px solid rgba(158,229,242,.22)}
+.attendance-sheet{width:100%;min-width:760px;border-collapse:collapse;background:rgba(0,36,57,.35)}
+.attendance-sheet th,.attendance-sheet td{padding:8px 9px;border:1px solid rgba(158,229,242,.22);text-align:center;font-size:12px;white-space:nowrap}
+.attendance-sheet th{background:rgba(2,55,84,.75);color:#bcecf2;font-size:11px;text-transform:uppercase}.attendance-sheet th:nth-child(2),.attendance-sheet td:nth-child(2){text-align:left}
+.attendance-student-name{font-weight:700;color:#e6fbff;min-width:170px}.attendance-note{text-align:left!important;color:#91c5cf;min-width:150px}
+.attendance-mark{width:28px;height:28px;padding:0;border:0;border-radius:5px;background:transparent;color:#e8fcff;font-weight:800;cursor:pointer}.attendance-mark:hover{background:rgba(255,255,255,.12)}
+.mark-present{color:#52e0bb}.mark-late{color:#ffd36a}.mark-absent{color:#ff8d9d}.mark-excused{color:#78cfff}.mark-empty{color:#6693a0;font-weight:500}
+.attendance-legend{display:flex;flex-wrap:wrap;gap:12px;margin-top:12px;color:#a6d6dd;font-size:11px}.attendance-legend b{display:inline-grid;place-items:center;width:22px;height:22px;margin-right:4px;border-radius:5px;background:rgba(255,255,255,.08)}
+@media (max-width:640px){.admin-record-line{align-items:flex-start;flex-direction:column}.admin-record-line .actions{width:100%}}
+.data-table tbody tr{transition:.16s ease}
+.data-table tbody tr:hover{background:rgba(74,213,236,.08)}
+.data-table tbody tr:last-child td{border-bottom:0}
+
+/* Cột thao tác và nhãn trạng thái (pill) */
+.actions{display:flex;gap:5px;flex-wrap:wrap}
+
+.pill{display:inline-flex;align-items:center;padding:5px 9px;border-radius:999px;background:rgba(34,211,235,.14);border:1px solid rgba(95,233,247,.28);color:#bdf8ff;font-size:11px;font-weight:900}
+.pill.gray{background:rgba(200,220,228,.10);border-color:rgba(190,214,223,.18);color:#c4d7dc}
+.pill.red{background:rgba(255,92,119,.13);border-color:rgba(255,133,151,.25);color:#ffd0d8}
+.pill.green{background:rgba(38,218,168,.13);border-color:rgba(71,231,191,.25);color:#baffea}
+
+/* Thẻ nhỏ và danh sách hoạt động */
+.cards-2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.cards-3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.mini-card{padding:13px;border-radius:14px}
+.mini-card b{display:block;color:#e9fcff;font-size:12px}
+.mini-card span{display:block;color:#9bcbd5;font-size:12px;margin-top:3px}
+.activity-list{display:grid;gap:8px}
+.activity-item{padding:11px;border-radius:12px;color:#c8eaf1;font-size:13px}
+
+/* Văn bản phụ, trạng thái rỗng, ghi chú quyền */
+.muted{color:#93c2cc;font-size:13px}
+.empty-admin{padding:25px;text-align:center;color:#9bc7d0;border-style:dashed;border-radius:13px;font-size:14px}
+.access-note{padding:12px;border-radius:12px;color:#a8d3dc;font-size:13px}
+
+/* Lưới báo cáo */
+.report-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.report{padding:14px;border-radius:13px}
+.report b{display:block;color:#fff;font-size:22px;font-weight:900}
+.report span{display:block;margin-top:3px;font-size:12px;color:#91c4ce}
+

@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="vi">
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width,initial-scale=1" name="viewport"/>
+  <title>
+   Thông báo | Yuna
+  </title>
+  <!-- CSS: header, footer và CSS riêng của trang -->
+  <link href="../css/header.css" rel="stylesheet"/>
+  <link href="../css/footer.css" rel="stylesheet"/>
+  <link href="../css/thong-bao.css" rel="stylesheet"/>
+ </head>
+ <body class="site-page portal-readable" data-page-bg="Giới Thiệu.png">
+  <!-- Header -->
+  <div id="header">
+  </div>
+  <!-- Banner đầu trang -->
+  <section class="page-banner default">
+   <div class="page-banner-inner">
+    <span class="eyebrow">
+     YUNA LANGUAGE CENTER
+    </span>
+    <h1>
+     Thông báo
+    </h1>
+    <p>
+     Thông báo dành cho tài khoản học viên đã đăng ký khóa học.
+    </p>
+   </div>
+  </section>
+  <!-- Nội dung chính -->
+  <main class="portal-page">
+   <div class="section-inner">
+    <!-- Danh sách thông báo -->
+    <div id="noticeList">
+    </div>
+   </div>
+  </main>
+
+  <!-- Mẫu header và menu -->
+  <template id="site-header-template">
+    <header class="site-header">
+      <div class="header-inner">
+        <a class="brand" href="index.html">
+          <span class="brand-avatar"><img src="../../IMG/logo-merimaid.jpg" alt="Yuna Language Center"></span>
+          <span class="brand-name"><strong>YUNA</strong><small>LANGUAGE CENTER</small></span>
+        </a>
+        <nav class="main-nav" id="mainNav">
+          <a href="index.html" data-page-link="index.html">Trang chủ</a>
+          <a href="khoa-hoc.html" data-page-link="khoa-hoc.html">Khóa học</a>
+          <a href="gioi-thieu.html" data-page-link="gioi-thieu.html">Giới thiệu</a>
+          <a href="bai-test.html" data-page-link="bai-test.html">Bài test</a>
+          <a href="lien-he.html" data-page-link="lien-he.html">Liên hệ</a>
+        </nav>
+        <div class="header-right" id="headerAccountArea"></div>
+        <button class="menu-btn" id="menuBtn" type="button">☰</button>
+      </div>
+    </header>
+  </template>
+  <!-- Mẫu footer -->
+  <template id="site-footer-template">
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <div><h3>YUNA</h3><p>Trung tâm ngoại ngữ Yuna</p>
+           <p>Đồng hành cùng bạn trên hành trình chinh phục ngôn ngữ.</p></div>
+        <div><h3>Khám phá</h3><a href="khoa-hoc.html">Khóa học</a><a href="bai-test.html">Bài test</a><a href="gioi-thieu.html">Giới thiệu</a></div>
+        <div><h3>Liên hệ</h3><p>0357794506<br>tdoanhaitrung098989@gmail.com</p><a href="lien-he.html">Gửi yêu cầu tư vấn →</a></div>
+      </div>
+      <div class="footer-bottom">© Bản Quyền Thuộc Về Doãn Hải Trung</div>
+    </footer>
+  </template>
+  <!-- Mẫu thông báo toast -->
+  <template id="yuna-toast-template"><strong data-toast-title></strong><span data-toast-text></span></template>
+
+  <!-- Modal đăng nhập / đăng ký / quên mật khẩu -->
+  <template id="account-modal-template">
+<section class="account-dialog">
+  <button class="account-close" type="button" data-close-account>×</button>
+
+  <div class="account-decoration">
+    <img src="../../IMG/logo-merimaid.jpg" alt="Yuna Language Center">
+  </div>
+  <div class="account-welcome">Chào mừng trở lại Yuna</div>
+
+  <div class="account-tabs">
+    <button class="active" data-account-tab="login">👤 Đăng nhập</button>
+    <button data-account-tab="register">＋ Đăng ký</button>
+  </div>
+
+  <div id="accountMessage" class="account-message"></div>
+
+  <form id="loginForm">
+    <label class="account-field">
+      <span>Email</span>
+      <input name="email" autocomplete="username" required>
+    </label>
+
+    <label class="account-field">
+      <span>Mật khẩu</span>
+      <div class="password-row">
+        <input name="password" type="password" autocomplete="current-password" required>
+        <button type="button" data-show-login>Hiện</button>
+      </div>
+    </label>
+
+    <div class="account-options">
+      <label>
+        <input type="checkbox" id="showLoginPassword">
+        Hiện mật khẩu
+      </label>
+      <button type="button" class="link-button" data-forgot>Quên mật khẩu?</button>
+    </div>
+
+    <button class="account-submit">
+      Đăng nhập <span>→</span>
+    </button>
+
+    <p class="account-foot">
+      Chưa có tài khoản?
+      <button type="button" data-account-tab="register">Đăng ký ngay</button>
+    </p>
+  </form>
+
+  <form id="registerForm" class="hidden">
+    <label class="account-field">
+      <span>Họ và tên</span>
+      <input name="name" required>
+    </label>
+
+    <label class="account-field">
+      <span>Email</span>
+      <input name="email" type="email" required>
+    </label>
+
+    <label class="account-field">
+      <span>Số điện thoại</span>
+      <input name="phone" required>
+    </label>
+
+    <label class="account-field">
+      <span>Mật khẩu</span>
+      <div class="password-row">
+        <input name="password" type="password" minlength="6" required>
+        <button type="button" data-show-reg>Hiện</button>
+      </div>
+    </label>
+
+    <label class="account-check">
+      <input type="checkbox" required>
+      Tôi đồng ý với quy định đăng ký.
+    </label>
+
+    <button class="account-submit">
+      Tạo tài khoản <span>→</span>
+    </button>
+
+    <p class="account-foot">
+      Đã có tài khoản?
+      <button type="button" data-account-tab="login">Đăng nhập</button>
+    </p>
+  </form>
+
+  <form id="forgotForm" class="hidden" novalidate>
+    <p class="forgot-intro" id="forgotIntro">
+      Nhập email đã đăng ký. Yuna sẽ tạo mã xác nhận để bạn đặt lại mật khẩu.
+    </p>
+
+    <div id="forgotStepEmail">
+      <label class="account-field">
+        <span>Email</span>
+        <input name="email" type="email" autocomplete="username">
+      </label>
+
+      <button class="account-submit" type="submit">
+        Gửi mã xác nhận <span>→</span>
+      </button>
+    </div>
+
+    <div id="forgotStepReset" class="hidden">
+      <div class="forgot-code-box" id="forgotCodeBox"></div>
+
+      <label class="account-field">
+        <span>Mã xác nhận (6 số)</span>
+        <input name="code" inputmode="numeric" maxlength="6" autocomplete="one-time-code">
+      </label>
+
+      <label class="account-field">
+        <span>Mật khẩu mới</span>
+        <div class="password-row">
+          <input name="newPassword" type="password" autocomplete="new-password">
+          <button type="button" data-show-new>Hiện</button>
+        </div>
+      </label>
+
+      <label class="account-field">
+        <span>Nhập lại mật khẩu mới</span>
+        <input name="confirmPassword" type="password" autocomplete="new-password">
+      </label>
+
+      <button class="account-submit" type="submit">
+        Đặt lại mật khẩu <span>→</span>
+      </button>
+
+      <p class="account-foot">
+        Chưa nhận được mã?
+        <button type="button" data-forgot-resend>Gửi lại</button>
+      </p>
+    </div>
+
+    <p class="account-foot">
+      <button type="button" data-account-tab="login">← Quay lại đăng nhập</button>
+    </p>
+  </form>
+</section>
+  </template>
+  <!-- Module nền: tiện ích, dữ liệu, tài khoản, header, footer, toast -->
+  <!-- Dữ liệu demo (phải nạp trước các module bên dưới) -->
+  <script src="../Js/datademo.js">
+  </script>
+  <script src="../Js/tien-ich.js">
+  </script>
+  <script src="../Js/kho-du-lieu.js">
+  </script>
+  <script src="../Js/tai-khoan.js">
+  </script>
+  <script src="../Js/tra-cuu.js">
+  </script>
+  <script src="../Js/dang-ky-khoa-hoc.js">
+  </script>
+  <script src="../Js/xac-thuc-ho-so.js">
+  </script>
+  <script src="../Js/header.js">
+  </script>
+  <script src="../Js/footer.js">
+  </script>
+  <script src="../Js/lien-he-noi.js">
+  </script>
+  <script src="../Js/toast.js">
+  </script>
+  <!-- Footer -->
+  <div id="footer">
+  </div>
+  <!-- Script modal tài khoản -->
+  <script src="../Js/tai-khoan-modal.js">
+  </script>
+  <!-- Script riêng của trang -->
+  <script src="../Js/thong-bao.js">
+  </script>
+ </body>
+</html>

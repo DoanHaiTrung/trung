@@ -1,0 +1,79 @@
+/* Thanh cuộn, responsive và bổ sung điều khiển cho trang quản trị */
+/* ========================= SCROLLBAR ========================= */
+::-webkit-scrollbar{width:9px;height:9px}
+::-webkit-scrollbar-track{background:rgba(0,30,48,.20)}
+::-webkit-scrollbar-thumb{background:rgba(86,214,235,.35);border-radius:99px;border:2px solid transparent;background-clip:padding-box}
+::-webkit-scrollbar-thumb:hover{background:rgba(86,214,235,.55);background-clip:padding-box}
+
+/* ========================= RESPONSIVE ========================= */
+@media(max-width:1100px){
+  .stats,.report-grid{grid-template-columns:repeat(2,1fr)}
+  .cards-3{grid-template-columns:1fr 1fr}
+  .permission-grid{grid-template-columns:1fr 1fr}
+}
+@media(max-width:760px){
+  body{background-attachment:scroll}
+  .sidebar{position:static;width:100%;min-height:auto}
+  .admin-shell{display:block}
+  .admin-main{margin-left:0;width:100%;padding:14px}
+  .cards-2,.cards-3,.form-grid{grid-template-columns:1fr}
+  .permission-grid{grid-template-columns:1fr}
+  .stats,.report-grid{grid-template-columns:1fr 1fr}
+  .topbar{align-items:flex-start}
+  .topbar h1{font-size:30px}
+  .toolbar input,.management-search-row input{min-width:150px}
+  .report-toolbar{grid-template-columns:1fr 1fr}
+}
+
+/* BỔ SUNG / ADMIN DATA CONTROLS - giữ đồng bộ Ocean Glass */
+.permission-summary{display:flex;flex-wrap:wrap;gap:4px;max-width:320px}
+.permission-chip{display:inline-flex;align-items:center;padding:4px 7px;border-radius:999px;background:rgba(45,211,238,.10);border:1px solid rgba(148,238,249,.22);color:#c9f7fc;font-size:10px;font-weight:800}
+
+/* Ô mật khẩu tài khoản, nút nhỏ và số lương */
+.account-password-cell{display:flex;align-items:center;gap:5px;min-width:150px}
+.account-password{width:105px!important;height:34px!important;padding:0 8px!important}
+.admin-btn-small{min-height:31px!important;padding:6px 9px!important;font-size:11px!important}
+.payroll-number{width:90px!important;height:34px!important;padding:0 8px!important}
+.muted{color:var(--muted)}
+
+/* QUICK SEARCH - gõ là lọc ngay, không cần Enter */
+.search-box-wrap{
+  position:relative;
+  flex:1;
+  min-width:230px;
+}
+.search-box-wrap input{
+  width:100%;
+  box-sizing:border-box;
+  padding-left:38px !important;
+}
+.search-icon{
+  position:absolute;
+  left:13px;
+  top:50%;
+  transform:translateY(-52%);
+  color:#8fe7f3;
+  font-size:20px;
+  line-height:1;
+  pointer-events:none;
+  z-index:2;
+}
+.quick-search-hint{
+  margin-top:7px;
+  color:rgba(193,240,247,.72);
+  font-size:12px;
+  font-weight:600;
+}
+.quick-search-count{
+  min-width:72px;
+  text-align:right;
+  color:#a9f3ff;
+  font-size:12px;
+  font-weight:800;
+}
+
+/* Responsive màn hình nhỏ cho tìm kiếm nhanh */
+@media (max-width:700px){
+  .search-box-wrap{min-width:100%;}
+  .quick-search-count{width:100%;text-align:left;}
+}

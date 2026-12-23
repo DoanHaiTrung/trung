@@ -1,0 +1,38 @@
+/* FOOTER cuối trang (dùng chung mọi trang). */
+
+.site-footer {
+  background: #063f58;
+  color: #dff6fb;
+  padding: 40px 0 16px
+}
+.footer-inner {
+  width: min(1180px,calc(100% - 40px));
+  margin: auto;
+  display: grid;
+  grid-template-columns: 1.4fr .8fr .8fr;
+  gap: 35px
+}
+.site-footer h3 {
+  font: 700 21px Georgia,serif;
+  margin: 0 0 9px;
+  color: #fff
+}
+.site-footer p, .site-footer a {
+  font-size: 13px;
+  line-height: 1.8;
+  color: #b9dfe7;
+  display: block
+}
+.footer-bottom {
+  width: min(1180px,calc(100% - 40px));
+  margin: 25px auto 0;
+  padding-top: 14px;
+  border-top: 1px solid rgba(255,255,255,.12);
+  font-size: 12px;
+  color: #8dbcc6
+}
+@media(max-width:780px) {
+  .footer-inner {
+    grid-template-columns: 1fr
+  }
+}

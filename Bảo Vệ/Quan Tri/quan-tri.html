@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="vi">
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1" name="viewport"/>
+  <title>
+   Quản trị | Yuna Language Center
+  </title>
+  <!-- CSS theo thành phần (nền tảng, header, footer...) rồi CSS riêng của trang -->
+  <link href="css/admin-base.css" rel="stylesheet"/>
+<link href="css/admin-layout.css" rel="stylesheet"/>
+<link href="css/admin-controls.css" rel="stylesheet"/>
+<link href="css/admin-charts.css" rel="stylesheet"/>
+<link href="css/admin-forms.css" rel="stylesheet"/>
+<link href="css/admin-responsive.css" rel="stylesheet"/>
+ </head>
+ <body>
+  <div class="admin-shell">
+   <!-- Thanh menu quản trị bên trái -->
+   <aside class="sidebar">
+    <div class="brand">
+     <div class="brand-logo">
+      <img alt="Yuna" src="../IMG/logo-merimaid.jpg"/>
+     </div>
+     <div>
+      <strong>
+       YUNA
+      </strong>
+      <small>
+       ADMIN CENTER
+      </small>
+     </div>
+    </div>
+    <div class="nav-title">
+     QUẢN LÝ TRUNG TÂM
+    </div>
+    <nav class="admin-nav" id="adminNav">
+    </nav>
+    <div class="sidebar-bottom">
+     <button class="admin-btn" id="backWebsite">
+      ← Về website
+     </button>
+     <button class="admin-btn danger" id="logoutAdmin">
+      Đăng xuất
+     </button>
+    </div>
+   </aside>
+   <!-- Nội dung chính -->
+   <main class="admin-main">
+    <!-- Thanh tiêu đề trang quản trị -->
+    <header class="topbar">
+     <div>
+      <p>
+       CONTROL CENTER
+      </p>
+      <h1 id="sectionTitle">
+       Tổng quan
+      </h1>
+     </div>
+     <div class="admin-user" id="adminUser">
+      —
+     </div>
+    </header>
+    <!-- Vùng hiển thị các mục quản trị -->
+    <div id="sectionsRoot">
+    </div>
+   </main>
+  </div>
+  <!-- Modal quản trị -->
+  <div class="modal" id="adminModal">
+  </div>
+
+  <!-- Mẫu khối mục quản trị -->
+  <template id="admin-section-template"><section class="admin-section"></section></template>
+  <!-- Mẫu mục menu quản trị -->
+  <template id="admin-nav-item-template"><button type="button" data-section=""><span class="nav-item-icon"></span><span class="nav-item-label"></span></button></template>
+  <!-- Mẫu thanh tìm kiếm / xuất Excel -->
+  <template id="admin-management-tools-template">
+    <div class="management-tools">
+      <div class="management-search-row">
+        <div class="search-box-wrap"><span class="search-icon" aria-hidden="true">⌕</span><input type="search" autocomplete="off" placeholder="Tìm kiếm..." aria-label="Tìm kiếm nhanh"></div>
+        <button class="admin-btn" type="button" data-quick-all>Xóa lọc</button>
+        <button class="admin-btn" type="button" data-quick-export>Xuất Excel</button>
+      </div>
+      <div class="quick-search-hint">Gõ bất kỳ ký tự nào — kết quả sẽ lọc ngay khi bạn nhập.</div>
+    </div>
+  </template>
+  <!-- Module nền: tiện ích, dữ liệu, tài khoản, header, footer, toast -->
+  <!-- Dữ liệu demo (phải nạp trước các module bên dưới) -->
+  <script src="../Người Dùng/Js/datademo.js">
+  </script>
+  <script src="../Người Dùng/Js/tien-ich.js">
+  </script>
+  <script src="../Người Dùng/Js/kho-du-lieu.js">
+  </script>
+  <script src="../Người Dùng/Js/tai-khoan.js">
+  </script>
+  <script src="../Người Dùng/Js/tra-cuu.js">
+  </script>
+  <script src="../Người Dùng/Js/dang-ky-khoa-hoc.js">
+  </script>
+    <!-- Script quản trị -->
+    <script src="js/nen-tang.js"></script>
+  <script src="js/giao-dien.js"></script>
+  <script src="js/tong-quan.js"></script>
+  <script src="js/khoa-hoc.js"></script>
+  <script src="js/diem-danh.js"></script>
+  <script src="js/bai-test.js"></script>
+  <script src="js/cham-soc.js"></script>
+  <script src="js/luong-tai-khoan.js"></script>
+  <script src="js/bao-cao.js"></script>
+  <script src="js/modal.js"></script>
+  <script src="js/khoi-tao.js"></script>
+ </body>
+</html>
